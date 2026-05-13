@@ -10,7 +10,7 @@ html, body {
   width: 100%; height: 100%;
   overflow: hidden;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #1A2634;
+  background: #0d1117;
 }
 
 /* === PALETTE === */
@@ -33,9 +33,26 @@ html, body {
 /* === GAME CONTAINER === */
 #game-container {
   position: relative;
-  width: 100vw; height: 100vh;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
-  background: #000;
+  background: #0d1117;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === GAME VIEWPORT: Фиксированное соотношение 9:16 === */
+#game-viewport {
+  position: relative;
+  width: 100%;
+  max-width: calc(100vh * 9 / 16);
+  height: 100%;
+  max-height: calc(100vw * 16 / 9);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: #1A2634;
+  isolation: isolate;
 }
 
 /* === SKY === */
@@ -486,15 +503,6 @@ html, body {
   #object-card { top: 5%; max-width: 460px; }
   #caption-box { bottom: 18%; }
   #buttons-row { bottom: 4%; }
-}
-
-@media (min-width: 440px) {
-  #game-container {
-    max-width: 440px;
-    margin: 0 auto;
-    border-left: 1px solid rgba(255,255,255,0.05);
-    border-right: 1px solid rgba(255,255,255,0.05);
-  }
 }
 
 /* Fallback for old Android without backdrop-filter */
