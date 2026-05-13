@@ -74,11 +74,11 @@ html, body {
 .parallax-layer {
   position: absolute;
   bottom: 0; left: -10%;
-  width: 120%; height: auto;
-  min-height: 40%;
-  background-repeat: repeat-x;
+  width: 120%; 
+  height: 100%;
+  background-repeat: no-repeat;
   background-position: bottom center;
-  background-size: contain;
+  background-size: cover;
   will-change: transform;
   transition: filter 0.8s ease-in-out;
 }
@@ -86,20 +86,14 @@ html, body {
 .layer-1 { 
   z-index: 1; 
   animation: drift-slow 28s ease-in-out infinite;
-  bottom: 35%;
-  height: 45%;
 }
 .layer-2 { 
   z-index: 2; 
   animation: drift-mid 20s ease-in-out infinite reverse;
-  bottom: 18%;
-  height: 55%;
 }
 .layer-3 { 
   z-index: 3; 
   animation: drift-fast 14s ease-in-out infinite;
-  bottom: 0;
-  height: 45%;
 }
 
 @keyframes drift-slow {
