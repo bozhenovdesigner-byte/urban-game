@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#29B6F6">
+<meta property="og:title" content="Урбан-Эволюция 2026 — прокачай свой район">
+<meta property="og:description" content="Тест за 30 секунд: каким может стать твой город">
+<meta property="og:type" content="website">
+<title>Урбан-Эволюция 2026</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+</head>
+<body>
+
+<div id="game-container">
+
+  <!-- === ФОН: ПАРАЛЛАКС === -->
+  <div id="parallax-container" class="stage-1">
+    <!-- Небо CSS -->
+    <div id="sky-layer"></div>
+
+    <!-- 3 слоя фона -->
+    <div class="parallax-layer layer-1" style="background-image:url('assets/bg_layers/layer_1_far.png')"></div>
+    <div class="parallax-layer layer-2" style="background-image:url('assets/bg_layers/layer_2_mid.png')"></div>
+    <div class="parallax-layer layer-3" style="background-image:url('assets/bg_layers/layer_3_near.png')"></div>
+
+    <!-- Оверлеи (замените файлы в assets/overlays/) -->
+    <div id="overlay-cracks" style="background-image:url('assets/overlays/overlay_crack.png')"></div>
+    <div id="overlay-lights" style="background-image:url('assets/overlays/overlay_lights.png')"></div>
+  </div>
+
+  <!-- === ОБЪЕКТ === -->
+  <div id="object-layer">
+    <div id="object-card" class="card-enter">
+      <img id="object-img" src="" alt="" loading="eager">
+      <div id="object-placeholder" class="hidden">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="100" height="100" rx="20" fill="#E3F2FD" stroke="#29B6F6" stroke-width="3"/>
+          <text x="60" y="55" text-anchor="middle" font-size="14" fill="#1A2634" font-family="sans-serif" font-weight="bold">ОБЪЕКТ</text>
+          <text x="60" y="75" text-anchor="middle" font-size="10" fill="#5E7A8C" font-family="sans-serif">placeholder</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- === UI === -->
+  <div id="ui-layer">
+    <!-- Прогресс-бар (таймер) -->
+    <div id="timer-bar">
+      <div id="timer-fill"></div>
+    </div>
+
+    <!-- Счёт -->
+    <div id="score-display">0</div>
+
+    <!-- Подпись объекта -->
+    <div id="caption-box">
+      <span id="caption-text">Загрузка...</span>
+    </div>
+
+    <!-- Кнопки -->
+    <div id="buttons-row">
+      <button id="btn-yes" class="game-btn btn-yes" type="button">ДА</button>
+      <button id="btn-no" class="game-btn btn-no" type="button">НЕТ</button>
+    </div>
+
+    <!-- Свайп-подсказка -->
+    <div id="swipe-hint">← свайп →</div>
+  </div>
+
+  <!-- === ФИНАЛЬНЫЙ ЭКРАН === -->
+  <div id="final-screen" class="hidden">
+    <div id="final-card">
+      <div id="final-stars"></div>
+      <h2 id="final-title">Результат</h2>
+      <p id="final-subtitle">...</p>
+      <div id="final-score">0 / 100</div>
+      <button id="btn-share" class="game-btn btn-share" type="button">Поделиться в Telegram</button>
+      <button id="btn-retry" class="game-btn btn-retry" type="button">Повторить</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
