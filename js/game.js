@@ -9,7 +9,7 @@ const CONFIG = {
   CARDS_TOTAL: 10,
   SCORE_CORRECT: 10,
   SCORE_WRONG: 5,
-  STAGE_BOUNDS: [40, 75], // Stage 2 at 41+, Stage 3 at 76+
+  STAGE_BOUNDS: [40, 75],
   HINT_THRESHOLD: 20,
   COMBO_THRESHOLD: 3,
   SWIPE_THRESHOLD: 40,
@@ -17,7 +17,6 @@ const CONFIG = {
 
 // ============================================================
 // DATA: 10 карточек (5 good, 5 bad)
-// Замените файлы в assets/cards/ — код подхватит автоматом
 // ============================================================
 const ITEMS = [
   { title: 'Ржавый гараж «ракушка»', isGood: false, img: 'assets/cards/garage.svg', hint: 'Гаражи мешают пешеходам' },
@@ -32,7 +31,6 @@ const ITEMS = [
   { title: 'Велодорожка',            isGood: true,  img: 'assets/cards/bike_lane.svg', hint: 'Экологичный транспорт' },
 ];
 
-// Перемешиваем карточки
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -78,15 +76,18 @@ const dom = {
   finalTitle: $('final-title'),
   finalSubtitle: $('final-subtitle'),
   finalScore: $('final-score'),
-  btnVote: $('btn-vote'),
   btnRetry: $('btn-retry'),
   swipeHint: $('swipe-hint'),
 };
 
 // ============================================================
-// TELEGRAM WEBAPP
+// PRELOADER
 // ============================================================
-// Telegram WebApp инициализация отключена для совместимости с file://
+function startGame() {
+  console.log('startGame called');
+  dom.preloader.classList.add('hidden');
+  resetGame();
+}
 
 // ============================================================
 // TIMER
@@ -123,11 +124,9 @@ function renderCard() {
   const card = state.cards[state.currentIndex];
   if (!card) return;
 
-  // Reset classes
   dom.objectCard.className = 'card-enter';
   dom.objectCard.classList.remove('correct', 'wrong');
 
-  // Image or placeholder
   dom.objectImg.src = card.img;
   dom.objectImg.onload = () => {
     dom.objectPlaceholder.classList.add('hidden');
@@ -137,7 +136,7 @@ function renderCard() {
     dom.objectImg.classList.add('hidden');
     dom.objectPlaceholder.classList.remove('hidden');
   };
-  // Trigger load check
+
   if (dom.objectImg.complete) {
     if (dom.objectImg.naturalWidth > 1) {
       dom.objectPlaceholder.classList.add('hidden');
@@ -148,18 +147,7 @@ function renderCard() {
     }
   }
 
-  // Caption
   dom.captionText.textContent = card.title;
-
-  // Hint glow for struggling players
-  if (state.score < (state.currentIndex * 5) && state.currentIndex >= 5) {
-    if (card.isGood) {
-      dom.objectCard.style.filter = 'drop-shadow(0 18px 36px rgba(0,0,0,0.28)) drop-shadow(0 0 12px var(--eco))';
-    }
-  } else {
-    dom.objectCard.style.filter = '';
-  }
-
   state.isAnimating = false;
 }
 
@@ -184,26 +172,21 @@ function updateStage() {
 // FEEDBACK
 // ============================================================
 function showFeedback(isCorrect, wasGoodObject) {
-  // Remove hint glow
   dom.objectCard.style.filter = '';
 
   if (isCorrect) {
     dom.objectCard.classList.add('correct');
   } else {
     dom.objectCard.classList.add('wrong');
-    // Different shake feel based on error type
     if (wasGoodObject) {
-      // Rejected good thing → gentle drop
       dom.objectCard.style.transform = 'translateX(-50%) translateY(8px)';
     }
   }
 
-  // Combo burst
   if (state.combo >= CONFIG.COMBO_THRESHOLD && isCorrect) {
     showComboBurst(state.combo);
   }
 
-  // Narrative hint
   const card = state.cards[state.currentIndex];
   showNarrative(card.hint, isCorrect);
 }
@@ -217,7 +200,7 @@ function showComboBurst(count) {
   }
   el.textContent = `Отличный район! x${count}`;
   el.classList.remove('show');
-  void el.offsetWidth; // reflow
+  void el.offsetWidth;
   el.classList.add('show');
 }
 
@@ -300,38 +283,6 @@ function showFinal() {
 }
 
 // ============================================================
-// VOTE CTA
-// ============================================================
-// Кнопка "Голосуй за благоустройство" — обычная ссылка,
-// дополнительный JS не требуется.
-// Ссылка: https://pos.gosuslugi.ru/lkp/fkgs/home/
-
-// ============================================================
-// PRELOADER & FULLSCREEN
-// ============================================================
-function startGame() {
-  // Скрываем прелоадер
-  dom.preloader.classList.add('hidden');
-
-  // Фулскрин (если не в iframe и не в Telegram WebApp)
-  if (!window.Telegram?.WebApp && window.innerWidth < 600) {
-    try {
-      document.documentElement.requestFullscreen?.() || 
-      document.body.requestFullscreen?.();
-    } catch(e) {}
-  }
-
-  // Telegram WebApp expand (только если доступен)
-  if (typeof Telegram !== 'undefined' && Telegram.WebApp) {
-    Telegram.WebApp.expand();
-  }
-
-  // Запускаем игру
-  // Игра не запускается автоматически — ждем нажатия Играть
-  // resetGame() вызывается из startGame() после клика
-}
-
-// ============================================================
 // RESET / RESTART
 // ============================================================
 function resetGame() {
@@ -376,7 +327,6 @@ function onTouchMove(e) {
   const dx = e.touches[0].clientX - touchStartX;
   const dy = e.touches[0].clientY - touchStartY;
 
-  // Only horizontal swipes
   if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
     dom.objectCard.style.transform = `translateX(calc(-50% + ${dx * 0.3}px)) rotate(${dx * 0.02}deg)`;
   }
@@ -389,15 +339,13 @@ function onTouchEnd(e) {
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
 
-  // Reset transform
   dom.objectCard.style.transform = '';
 
-  // Only horizontal, significant swipes
   if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > CONFIG.SWIPE_THRESHOLD) {
     if (dx > 0) {
-      handleAnswer(true);  // swipe right = YES
+      handleAnswer(true);
     } else {
-      handleAnswer(false); // swipe left = NO
+      handleAnswer(false);
     }
   }
 }
@@ -416,22 +364,28 @@ document.addEventListener('keydown', (e) => {
 // ============================================================
 // EVENT LISTENERS
 // ============================================================
-dom.btnYes.addEventListener('click', () => handleAnswer(true));
-dom.btnNo.addEventListener('click', () => handleAnswer(false));
-// dom.btnVote — обычная ссылка <a>, обработчик не нужен
-dom.btnRetry.addEventListener('click', resetGame);
+// Проверяем, что DOM загружен
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM loaded, attaching listeners');
 
-dom.objectCard.addEventListener('touchstart', onTouchStart, { passive: true });
-dom.objectCard.addEventListener('touchmove', onTouchMove, { passive: true });
-dom.objectCard.addEventListener('touchend', onTouchEnd);
+  dom.btnPlay.addEventListener('click', (e) => {
+    console.log('btn-play clicked');
+    e.preventDefault();
+    e.stopPropagation();
+    startGame();
+  });
 
-// Prevent double-tap zoom
-document.addEventListener('dblclick', (e) => e.preventDefault());
+  dom.btnYes.addEventListener('click', () => handleAnswer(true));
+  dom.btnNo.addEventListener('click', () => handleAnswer(false));
+  dom.btnRetry.addEventListener('click', resetGame);
 
-// ============================================================
-// INIT
-// ============================================================
-// Игра не запускается автоматически — ждем нажатия Играть
-  // resetGame() вызывается из startGame() после клика
+  dom.objectCard.addEventListener('touchstart', onTouchStart, { passive: true });
+  dom.objectCard.addEventListener('touchmove', onTouchMove, { passive: true });
+  dom.objectCard.addEventListener('touchend', onTouchEnd);
+
+  document.addEventListener('dblclick', (e) => e.preventDefault());
+
+  console.log('Listeners attached successfully');
+});
 
 })();
