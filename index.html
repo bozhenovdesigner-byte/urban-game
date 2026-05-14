@@ -16,17 +16,20 @@
 <div id="game-container">
   <div id="game-viewport">
 
+    <!-- === PRELOADER === -->
+    <div id="preloader">
+      <div class="preloader-icon">🏙️</div>
+      <div class="preloader-title">УРБАН-ЭВОЛЮЦИЯ<br>2026</div>
+      <div class="preloader-subtitle">Прокачай свой район за 30 секунд</div>
+      <button id="btn-play" type="button">ИГРАТЬ</button>
+    </div>
+
     <!-- === ФОН: ПАРАЛЛАКС === -->
     <div id="parallax-container" class="stage-1">
-      <!-- Небо CSS -->
       <div id="sky-layer"></div>
-
-      <!-- 3 слоя фона -->
       <div class="parallax-layer layer-1" style="background-image:url('assets/bg_layers/layer_1_far.png')"></div>
       <div class="parallax-layer layer-2" style="background-image:url('assets/bg_layers/layer_2_mid.png')"></div>
       <div class="parallax-layer layer-3" style="background-image:url('assets/bg_layers/layer_3_near.png')"></div>
-
-      <!-- Оверлеи (замените файлы в assets/overlays/) -->
       <div id="overlay-cracks" style="background-image:url('assets/overlays/overlay_crack.png')"></div>
       <div id="overlay-lights" style="background-image:url('assets/overlays/overlay_lights.png')"></div>
     </div>
@@ -47,26 +50,17 @@
 
     <!-- === UI === -->
     <div id="ui-layer">
-      <!-- Прогресс-бар (таймер) -->
       <div id="timer-bar">
         <div id="timer-fill"></div>
       </div>
-
-      <!-- Счёт -->
       <div id="score-display">0</div>
-
-      <!-- Подпись объекта -->
       <div id="caption-box">
         <span id="caption-text">Загрузка...</span>
       </div>
-
-      <!-- Кнопки -->
       <div id="buttons-row">
         <button id="btn-yes" class="game-btn btn-yes" type="button">ДА</button>
         <button id="btn-no" class="game-btn btn-no" type="button">НЕТ</button>
       </div>
-
-      <!-- Свайп-подсказка -->
       <div id="swipe-hint">← свайп →</div>
     </div>
 
@@ -82,8 +76,8 @@
       </div>
     </div>
 
-  </div><!-- /#game-viewport -->
-</div><!-- /#game-container -->
+  </div>
+</div>
 
 <script src="js/game.js"></script>
 </body>

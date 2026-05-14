@@ -62,6 +62,8 @@ let state = {
 const $ = id => document.getElementById(id);
 
 const dom = {
+  preloader: $('preloader'),
+  btnPlay: $('btn-play'),
   parallax: $('parallax-container'),
   objectCard: $('object-card'),
   objectImg: $('object-img'),
@@ -308,6 +310,31 @@ function showFinal() {
 // Ссылка: https://pos.gosuslugi.ru/lkp/fkgs/home/
 
 // ============================================================
+// PRELOADER & FULLSCREEN
+// ============================================================
+function startGame() {
+  // Скрываем прелоадер
+  dom.preloader.classList.add('hidden');
+
+  // Фулскрин (если не в iframe и не в Telegram WebApp)
+  if (!window.Telegram?.WebApp && window.innerWidth < 600) {
+    try {
+      document.documentElement.requestFullscreen?.() || 
+      document.body.requestFullscreen?.();
+    } catch(e) {}
+  }
+
+  // Telegram WebApp expand
+  if (window.Telegram?.WebApp) {
+    Telegram.WebApp.expand();
+  }
+
+  // Запускаем игру
+  // Игра не запускается автоматически — ждем нажатия Играть
+  // resetGame() вызывается из startGame() после клика
+}
+
+// ============================================================
 // RESET / RESTART
 // ============================================================
 function resetGame() {
@@ -407,6 +434,7 @@ document.addEventListener('dblclick', (e) => e.preventDefault());
 // ============================================================
 // INIT
 // ============================================================
-resetGame();
+// Игра не запускается автоматически — ждем нажатия Играть
+  // resetGame() вызывается из startGame() после клика
 
 })();

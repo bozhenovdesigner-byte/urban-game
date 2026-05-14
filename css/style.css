@@ -30,7 +30,7 @@ html, body {
   --glass-bg:   rgba(255, 255, 255, 0.82);
 }
 
-/* === GAME CONTAINER === */
+/* === GAME CONTAINER (внешняя обертка, центрирует на экране) === */
 #game-container {
   position: relative;
   width: 100vw;
@@ -55,29 +55,91 @@ html, body {
   isolation: isolate;
 }
 
-/* === SKY === */
+/* === PRELOADER === */
+#preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #E0F6FF 0%, #B3E5FC 40%, #81D4FA 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vh;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-title {
+  font-size: 5vw;
+  font-weight: 800;
+  color: var(--text-main);
+  text-align: center;
+  line-height: 1.2;
+  max-width: 80%;
+}
+.preloader-subtitle {
+  font-size: 3vw;
+  color: var(--text-sub);
+  text-align: center;
+  max-width: 70%;
+}
+.preloader-icon {
+  font-size: 12vw;
+  line-height: 1;
+}
+
+#btn-play {
+  width: 60%;
+  height: 10vh;
+  min-height: 48px;
+  max-height: 80px;
+  background: var(--eco);
+  color: var(--text-main);
+  border: none;
+  border-radius: 2vh;
+  font-size: 4.5vw;
+  font-weight: 800;
+  letter-spacing: 0.5vw;
+  cursor: pointer;
+  box-shadow: 0 1vh 3vh rgba(0,0,0,0.2);
+  transition: transform 0.15s, filter 0.15s;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+#btn-play:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
+
+/* === SKY (CSS-градиент, заполняет верхнюю часть) === */
 #sky-layer {
-  position: absolute; top: 0; left: 0;
-  width: 100%; height: 60%;
-  background: linear-gradient(to bottom, #E0F6FF 0%, #B3E5FC 60%, transparent 100%);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 55%;
+  background: linear-gradient(to bottom, #E0F6FF 0%, #B3E5FC 50%, transparent 100%);
   z-index: 0;
 }
 
 /* === PARALLAX === */
 #parallax-container {
-  position: absolute; top: 0; left: 0;
-  width: 100%; height: 100%;
+  position: absolute;
+  inset: 0;
   z-index: 1;
   transition: filter 0.8s ease-in-out;
 }
 
 .parallax-layer {
   position: absolute;
-  bottom: 0; left: -10%;
-  width: 120%; 
+  inset: 0;
+  width: 100%;
   height: 100%;
   background-repeat: no-repeat;
-  background-position: bottom center;
+  background-position: center bottom;
   background-size: cover;
   will-change: transform;
   transition: filter 0.8s ease-in-out;
@@ -98,15 +160,15 @@ html, body {
 
 @keyframes drift-slow {
   0%, 100% { transform: translateX(0); }
-  50%      { transform: translateX(-6%); }
+  50%      { transform: translateX(-3%); }
 }
 @keyframes drift-mid {
   0%, 100% { transform: translateX(0); }
-  50%      { transform: translateX(-8%); }
+  50%      { transform: translateX(-4%); }
 }
 @keyframes drift-fast {
   0%, 100% { transform: translateX(0); }
-  50%      { transform: translateX(-10%); }
+  50%      { transform: translateX(-5%); }
 }
 
 /* === STAGE FILTERS === */
@@ -162,33 +224,33 @@ html, body {
 
 #object-card {
   position: absolute;
-  top: 10%;
+  top: 8vh;
   left: 50%;
   transform: translateX(-50%);
-  width: 90%;
+  width: 80vw;
   max-width: 600px;
   aspect-ratio: 3 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 18px 36px rgba(0,0,0,0.28));
+  filter: drop-shadow(0 2vh 4vh rgba(0,0,0,0.28));
   transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 #object-card.correct {
-  transform: translateX(-50%) translateY(-12px);
-  filter: drop-shadow(0 18px 36px rgba(0,0,0,0.28)) drop-shadow(0 0 20px var(--eco));
+  transform: translateX(-50%) translateY(-1.5vh);
+  filter: drop-shadow(0 2vh 4vh rgba(0,0,0,0.28)) drop-shadow(0 0 2vh var(--eco));
 }
 #object-card.wrong {
   animation: shake 0.35s ease-in-out;
-  filter: drop-shadow(0 18px 36px rgba(0,0,0,0.28)) drop-shadow(0 0 16px var(--roof));
+  filter: drop-shadow(0 2vh 4vh rgba(0,0,0,0.28)) drop-shadow(0 0 1.5vh var(--roof));
 }
 
 #object-img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: 16px;
+  border-radius: 1.5vh;
   display: block;
 }
 
@@ -198,8 +260,8 @@ html, body {
   align-items: center;
   justify-content: center;
   background: var(--surface);
-  border-radius: 20px;
-  border: 2px dashed var(--sky);
+  border-radius: 2vh;
+  border: 0.3vh dashed var(--sky);
 }
 #object-placeholder svg {
   width: 50%; height: auto;
@@ -220,19 +282,20 @@ html, body {
 /* Timer */
 #timer-bar {
   position: absolute;
-  top: 2.5%;
+  top: 2vh;
   left: 50%; transform: translateX(-50%);
   width: 82%;
-  height: 10px;
+  height: 1vh;
+  min-height: 6px;
   background: rgba(255,255,255,0.25);
-  border-radius: 5px;
+  border-radius: 0.5vh;
   overflow: hidden;
   pointer-events: auto;
 }
 #timer-fill {
   width: 100%; height: 100%;
   background: var(--eco);
-  border-radius: 5px;
+  border-radius: 0.5vh;
   transform-origin: left;
   transform: scaleX(1);
   transition: background 0.3s;
@@ -253,39 +316,39 @@ html, body {
 /* Score */
 #score-display {
   position: absolute;
-  top: 5.5%;
-  right: 9%;
-  font-size: 18px;
+  top: 4.5vh;
+  right: 5vw;
+  font-size: 3vw;
   font-weight: 700;
   color: var(--text-main);
   background: var(--glass-bg);
   backdrop-filter: blur(10px);
-  padding: 4px 12px;
-  border-radius: 12px;
+  padding: 0.8vh 2vw;
+  border-radius: 1.2vh;
   pointer-events: auto;
-  box-shadow: 0 2px 8px var(--shadow);
+  box-shadow: 0 0.5vh 2vh var(--shadow);
 }
 
 /* Caption */
 #caption-box {
   position: absolute;
-  bottom: 22%;
+  bottom: 22vh;
   left: 50%; transform: translateX(-50%);
   width: 88%;
   max-width: 420px;
   background: var(--glass-bg);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 20px;
-  padding: 14px 22px;
+  border: 0.2vh solid rgba(255,255,255,0.35);
+  border-radius: 2vh;
+  padding: 1.5vh 3vw;
   text-align: center;
-  box-shadow: 0 8px 32px var(--shadow);
+  box-shadow: 0 1vh 4vh var(--shadow);
   pointer-events: auto;
   transition: transform 0.2s;
 }
 #caption-text {
-  font-size: 18px;
+  font-size: 3.5vw;
   font-weight: 600;
   color: var(--text-main);
   line-height: 1.3;
@@ -294,12 +357,12 @@ html, body {
 /* Combo text */
 #combo-text {
   position: absolute;
-  top: 38%;
+  top: 36vh;
   left: 50%; transform: translateX(-50%);
-  font-size: 20px;
+  font-size: 4vw;
   font-weight: 800;
   color: var(--amber);
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  text-shadow: 0 0.5vh 2vh rgba(0,0,0,0.3);
   opacity: 0;
   pointer-events: none;
   z-index: 25;
@@ -309,23 +372,23 @@ html, body {
 }
 
 @keyframes combo-pop {
-  0%   { opacity: 0; transform: translateX(-50%) scale(0.6) translateY(10px); }
-  30%  { opacity: 1; transform: translateX(-50%) scale(1.15) translateY(-20px); }
-  100% { opacity: 0; transform: translateX(-50%) scale(1.0) translateY(-40px); }
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.6) translateY(1vh); }
+  30%  { opacity: 1; transform: translateX(-50%) scale(1.15) translateY(-2vh); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.0) translateY(-4vh); }
 }
 
 /* Narrative hint */
 #narrative-hint {
   position: absolute;
-  top: 46%;
+  top: 44vh;
   left: 50%; transform: translateX(-50%);
-  font-size: 13px;
+  font-size: 2.5vw;
   font-weight: 500;
   color: var(--text-sub);
   background: rgba(255,255,255,0.6);
   backdrop-filter: blur(6px);
-  padding: 4px 14px;
-  border-radius: 10px;
+  padding: 0.5vh 2vw;
+  border-radius: 1vh;
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -336,26 +399,28 @@ html, body {
 /* Buttons */
 #buttons-row {
   position: absolute;
-  bottom: 6%;
+  bottom: 6vh;
   left: 50%; transform: translateX(-50%);
   width: 90%;
   max-width: 440px;
   display: flex;
-  gap: 14px;
+  gap: 3vw;
   pointer-events: auto;
 }
 
 .game-btn {
   flex: 1;
-  height: 64px;
+  height: 9vh;
+  min-height: 44px;
+  max-height: 72px;
   border: none;
-  border-radius: 20px;
-  font-size: 26px;
+  border-radius: 2vh;
+  font-size: 5vw;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.3vw;
   cursor: pointer;
   transition: transform 0.12s, filter 0.12s;
-  box-shadow: 0 6px 20px var(--shadow);
+  box-shadow: 0 1vh 3vh var(--shadow);
   user-select: none;
   -webkit-user-select: none;
   font-family: inherit;
@@ -376,9 +441,11 @@ html, body {
 .btn-vote {
   background: var(--sky);
   color: #fff;
-  font-size: 18px;
-  height: 56px;
-  margin-bottom: 10px;
+  font-size: 3.5vw;
+  height: 8vh;
+  min-height: 40px;
+  max-height: 60px;
+  margin-bottom: 1.5vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -387,17 +454,19 @@ html, body {
 .btn-retry {
   background: rgba(255,255,255,0.2);
   color: #fff;
-  font-size: 16px;
-  height: 48px;
-  border: 2px solid rgba(255,255,255,0.4);
+  font-size: 3vw;
+  height: 7vh;
+  min-height: 36px;
+  max-height: 52px;
+  border: 0.3vh solid rgba(255,255,255,0.4);
 }
 
 /* Swipe hint */
 #swipe-hint {
   position: absolute;
-  bottom: 2%;
+  bottom: 2vh;
   left: 50%; transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 2vw;
   color: var(--text-sub);
   opacity: 0.6;
   pointer-events: none;
@@ -406,8 +475,7 @@ html, body {
 /* === FINAL SCREEN === */
 #final-screen {
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
+  inset: 0;
   z-index: 50;
   background: rgba(26, 38, 52, 0.82);
   backdrop-filter: blur(16px) saturate(120%);
@@ -428,12 +496,12 @@ html, body {
   max-width: 380px;
   background: var(--glass-bg);
   backdrop-filter: blur(20px);
-  border-radius: 28px;
-  padding: 32px 24px;
+  border-radius: 3vh;
+  padding: 4vh 3vw;
   text-align: center;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.25);
-  border: 1px solid rgba(255,255,255,0.3);
-  transform: translateY(20px);
+  box-shadow: 0 2vh 6vh rgba(0,0,0,0.25);
+  border: 0.2vh solid rgba(255,255,255,0.3);
+  transform: translateY(2vh);
   transition: transform 0.5s ease;
 }
 #final-screen.show #final-card {
@@ -441,45 +509,45 @@ html, body {
 }
 
 #final-stars {
-  font-size: 36px;
-  margin-bottom: 12px;
-  letter-spacing: 4px;
+  font-size: 6vw;
+  margin-bottom: 1.5vh;
+  letter-spacing: 1vw;
 }
 #final-title {
-  font-size: 26px;
+  font-size: 5vw;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 8px;
+  margin-bottom: 1vh;
   line-height: 1.2;
 }
 #final-subtitle {
-  font-size: 15px;
+  font-size: 3vw;
   color: var(--text-sub);
-  margin-bottom: 16px;
+  margin-bottom: 2vh;
   line-height: 1.4;
 }
 #final-score {
-  font-size: 20px;
+  font-size: 4vw;
   font-weight: 700;
   color: var(--sky-dark);
-  margin-bottom: 24px;
-  padding: 8px 16px;
+  margin-bottom: 3vh;
+  padding: 1vh 2vw;
   background: rgba(41, 182, 246, 0.12);
-  border-radius: 12px;
+  border-radius: 1.2vh;
   display: inline-block;
 }
 
 /* === ANIMATIONS === */
 @keyframes shake {
   0%, 100% { transform: translateX(-50%) translateX(0); }
-  20%      { transform: translateX(-50%) translateX(-5px); }
-  40%      { transform: translateX(-50%) translateX(5px); }
-  60%      { transform: translateX(-50%) translateX(-3px); }
-  80%      { transform: translateX(-50%) translateX(3px); }
+  20%      { transform: translateX(-50%) translateX(-0.8vw); }
+  40%      { transform: translateX(-50%) translateX(0.8vw); }
+  60%      { transform: translateX(-50%) translateX(-0.5vw); }
+  80%      { transform: translateX(-50%) translateX(0.5vw); }
 }
 
 @keyframes card-enter-anim {
-  from { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.96); }
+  from { opacity: 0; transform: translateX(-50%) translateY(2vh) scale(0.96); }
   to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 }
 .card-enter {
@@ -489,21 +557,7 @@ html, body {
 /* === UTILITIES === */
 .hidden { display: none !important; }
 
-/* === ADAPTIVE === */
-@media (max-height: 700px) {
-  #object-card { top: 7%; max-width: 520px; }
-  #caption-box { bottom: 20%; padding: 12px 18px; }
-  #caption-text { font-size: 16px; }
-  .game-btn { height: 58px; font-size: 22px; }
-}
-
-@media (max-height: 600px) {
-  #object-card { top: 5%; max-width: 460px; }
-  #caption-box { bottom: 18%; }
-  #buttons-row { bottom: 4%; }
-}
-
-/* Fallback for old Android without backdrop-filter */
+/* === Fallback for old Android without backdrop-filter === */
 @supports not (backdrop-filter: blur(1px)) {
   #caption-box, #score-display, #final-screen {
     background: rgba(240, 248, 255, 0.95);
