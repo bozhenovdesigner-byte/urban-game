@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sky10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2F1"/>
+      <stop offset="100%" stop-color="#B2DFDB"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky10)" rx="20"/>
+  <!-- Дорога -->
+  <rect x="50" y="200" width="500" height="120" fill="#B0BEC5" rx="8"/>
+  <rect x="50" y="200" width="500" height="8" fill="#90A4AE" rx="4"/>
+  <!-- Велодорожка -->
+  <rect x="50" y="240" width="500" height="40" fill="#66BB6A" opacity="0.6"/>
+  <line x1="50" y1="260" x2="550" y2="260" stroke="#fff" stroke-width="4" stroke-dasharray="20 15"/>
+  <!-- Велосипед -->
+  <circle cx="250" cy="220" r="22" fill="none" stroke="#37474F" stroke-width="4"/>
+  <circle cx="350" cy="220" r="22" fill="none" stroke="#37474F" stroke-width="4"/>
+  <line x1="250" y1="220" x2="300" y2="190" stroke="#37474F" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="190" x2="350" y2="220" stroke="#37474F" stroke-width="4" stroke-linecap="round"/>
+  <line x1="280" y1="220" x2="300" y2="190" stroke="#37474F" stroke-width="4" stroke-linecap="round"/>
+  <line x1="280" y1="220" x2="250" y2="220" stroke="#37474F" stroke-width="4" stroke-linecap="round"/>
+  <rect x="295" y="185" width="10" height="20" fill="#EF5350" rx="2"/>
+  <!-- Деревья -->
+  <circle cx="120" cy="170" r="30" fill="#8BC34A" opacity="0.8"/>
+  <circle cx="480" cy="160" r="35" fill="#8BC34A" opacity="0.8"/>
+  <text x="300" y="340" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#004D40">ВЕЛОДОРОЖКА</text>
+  <text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#00695C">✅ Экологичный транспорт</text>
+</svg>

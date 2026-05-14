@@ -20,16 +20,16 @@ const CONFIG = {
 // Замените файлы в assets/cards/ — код подхватит автоматом
 // ============================================================
 const ITEMS = [
-  { title: 'Ржавый гараж «ракушка»', isGood: false, img: 'assets/cards/garage.png', hint: 'Гаражи мешают пешеходам' },
-  { title: 'Зона Wi-Fi и мягкие пуфы', isGood: true,  img: 'assets/cards/wifi_zone.png', hint: 'Уютное место для встреч' },
-  { title: 'Машины на газоне',       isGood: false, img: 'assets/cards/parking.png', hint: 'Газон не для парковки' },
-  { title: 'Новый скейт-парк',       isGood: true,  img: 'assets/cards/skatepark.png', hint: 'Молодёжь будет рада!' },
-  { title: 'Скамейка без спинки',    isGood: false, img: 'assets/cards/bench.png', hint: 'Неудобно для пожилых' },
-  { title: 'Умные фонари',           isGood: true,  img: 'assets/cards/lights.png', hint: 'Экономия энергии' },
-  { title: 'Нелегальная свалка',     isGood: false, img: 'assets/cards/trash.png', hint: 'Вредит экологии' },
-  { title: 'Детская площадка',       isGood: true,  img: 'assets/cards/playground.png', hint: 'Безопасно для детей' },
-  { title: 'Заброшенный забор',      isGood: false, img: 'assets/cards/graffiti.png', hint: 'Создаёт ощущение запустения' },
-  { title: 'Велодорожка',            isGood: true,  img: 'assets/cards/bike_lane.png', hint: 'Экологичный транспорт' },
+  { title: 'Ржавый гараж «ракушка»', isGood: false, img: 'assets/cards/garage.svg', hint: 'Гаражи мешают пешеходам' },
+  { title: 'Зона Wi-Fi и мягкие пуфы', isGood: true,  img: 'assets/cards/wifi_zone.svg', hint: 'Уютное место для встреч' },
+  { title: 'Машины на газоне',       isGood: false, img: 'assets/cards/parking.svg', hint: 'Газон не для парковки' },
+  { title: 'Новый скейт-парк',       isGood: true,  img: 'assets/cards/skatepark.svg', hint: 'Молодёжь будет рада!' },
+  { title: 'Скамейка без спинки',    isGood: false, img: 'assets/cards/bench.svg', hint: 'Неудобно для пожилых' },
+  { title: 'Умные фонари',           isGood: true,  img: 'assets/cards/lights.svg', hint: 'Экономия энергии' },
+  { title: 'Нелегальная свалка',     isGood: false, img: 'assets/cards/trash.svg', hint: 'Вредит экологии' },
+  { title: 'Детская площадка',       isGood: true,  img: 'assets/cards/playground.svg', hint: 'Безопасно для детей' },
+  { title: 'Заброшенный забор',      isGood: false, img: 'assets/cards/graffiti.svg', hint: 'Создаёт ощущение запустения' },
+  { title: 'Велодорожка',            isGood: true,  img: 'assets/cards/bike_lane.svg', hint: 'Экологичный транспорт' },
 ];
 
 // Перемешиваем карточки

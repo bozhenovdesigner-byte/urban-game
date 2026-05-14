@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F6FF"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky)" rx="20"/>
+  <!-- Гараж "ракушка" -->
+  <ellipse cx="300" cy="280" rx="140" ry="40" fill="#90A4AE" opacity="0.3"/>
+  <path d="M180 280 Q180 180 300 160 Q420 180 420 280" fill="#78909C" stroke="#546E7A" stroke-width="3"/>
+  <path d="M200 280 Q200 200 300 185 Q400 200 400 280" fill="#90A4AE" stroke="#546E7A" stroke-width="2"/>
+  <rect x="250" y="240" width="100" height="60" fill="#546E7A" rx="4"/>
+  <rect x="260" y="250" width="80" height="50" fill="#37474F" rx="2"/>
+  <text x="300" y="340" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#37474F">ГАРАЖ «РАКУШКА»</text>
+  <text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#546E7A">❌ Плохо для района</text>
+</svg>

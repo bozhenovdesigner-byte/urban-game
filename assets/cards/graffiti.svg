@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sky9" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky9)" rx="20"/>
+  <!-- Забор -->
+  <rect x="100" y="180" width="400" height="120" fill="#78909C" rx="4"/>
+  <rect x="100" y="180" width="400" height="15" fill="#546E7A" rx="4"/>
+  <rect x="120" y="300" width="15" height="40" fill="#455A64" rx="2"/>
+  <rect x="465" y="300" width="15" height="40" fill="#455A64" rx="2"/>
+  <!-- Граффити -->
+  <path d="M150 220 Q180 200 200 230 Q220 190 250 220 Q280 200 300 240" fill="none" stroke="#EF5350" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  <path d="M320 210 Q350 190 370 220 Q390 200 420 230" fill="none" stroke="#AB47BC" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="220" cy="250" r="15" fill="#FFCA28" opacity="0.5"/>
+  <rect x="350" y="240" width="40" height="25" fill="#42A5F5" opacity="0.5" rx="4" transform="rotate(-10 370 252)"/>
+  <!-- Трещины -->
+  <path d="M280 180 L290 220 L285 250" fill="none" stroke="#37474F" stroke-width="2" opacity="0.5"/>
+  <path d="M400 200 L395 240 L405 260" fill="none" stroke="#37474F" stroke-width="2" opacity="0.4"/>
+  <text x="300" y="340" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#263238">ЗАБРОШЕННЫЙ ЗАБОР</text>
+  <text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#37474F">❌ Создаёт ощущение запустения</text>
+</svg>

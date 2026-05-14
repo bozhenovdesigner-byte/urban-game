@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E3F2FD"/>
+      <stop offset="100%" stop-color="#BBDEFB"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky3)" rx="20"/>
+  <!-- Пуфы -->
+  <ellipse cx="200" cy="280" rx="55" ry="25" fill="#FFCA28"/>
+  <ellipse cx="200" cy="270" rx="45" ry="20" fill="#FFE082"/>
+  <ellipse cx="400" cy="280" rx="55" ry="25" fill="#FFCA28"/>
+  <ellipse cx="400" cy="270" rx="45" ry="20" fill="#FFE082"/>
+  <ellipse cx="300" cy="300" rx="70" ry="30" fill="#FFB300"/>
+  <ellipse cx="300" cy="288" rx="58" ry="24" fill="#FFCA28"/>
+  <!-- Wi-Fi символ -->
+  <circle cx="300" cy="140" r="12" fill="#29B6F6"/>
+  <path d="M260 120 Q300 90 340 120" fill="none" stroke="#29B6F6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M240 100 Q300 60 360 100" fill="none" stroke="#29B6F6" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M220 80 Q300 30 380 80" fill="none" stroke="#29B6F6" stroke-width="6" stroke-linecap="round" opacity="0.3"/>
+  <text x="300" y="340" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#1565C0">WI-FI ЗОНА</text>
+  <text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#1976D2">✅ Уютное место для встреч</text>
+</svg>

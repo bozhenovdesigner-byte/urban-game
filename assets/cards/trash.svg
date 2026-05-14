@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBE9E7"/>
+      <stop offset="100%" stop-color="#FFCCBC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#sky7)" rx="20"/>
+  <!-- Свалка -->
+  <path d="M150 280 Q200 200 300 220 Q400 200 450 280" fill="#795548" opacity="0.4"/>
+  <ellipse cx="250" cy="260" rx="40" ry="20" fill="#8D6E63"/>
+  <ellipse cx="350" cy="250" rx="50" ry="25" fill="#795548"/>
+  <ellipse cx="300" cy="270" rx="60" ry="20" fill="#A1887F"/>
+  <!-- Мусор -->
+  <rect x="230" y="240" width="20" height="15" fill="#EF5350" rx="2" transform="rotate(15 240 247)"/>
+  <rect x="340" y="235" width="25" height="12" fill="#42A5F5" rx="2" transform="rotate(-20 352 241)"/>
+  <circle cx="280" cy="245" r="8" fill="#FFCA28"/>
+  <rect x="310" y="250" width="15" height="15" fill="#66BB6A" rx="2" transform="rotate(45 317 257)"/>
+  <!-- Мухи -->
+  <text x="200" y="220" font-family="sans-serif" font-size="20" fill="#5D4037">˟</text>
+  <text x="380" y="210" font-family="sans-serif" font-size="18" fill="#5D4037">˟</text>
+  <text x="300" y="340" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#BF360C">НЕЛЕГАЛЬНАЯ СВАЛКА</text>
+  <text x="300" y="370" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#D84315">❌ Вредит экологии</text>
+</svg>
