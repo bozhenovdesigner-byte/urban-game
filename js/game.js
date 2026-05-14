@@ -86,10 +86,7 @@ const dom = {
 // ============================================================
 // TELEGRAM WEBAPP
 // ============================================================
-if (window.Telegram?.WebApp) {
-  Telegram.WebApp.ready();
-  Telegram.WebApp.expand();
-}
+// Telegram WebApp инициализация отключена для совместимости с file://
 
 // ============================================================
 // TIMER
@@ -324,8 +321,8 @@ function startGame() {
     } catch(e) {}
   }
 
-  // Telegram WebApp expand
-  if (window.Telegram?.WebApp) {
+  // Telegram WebApp expand (только если доступен)
+  if (typeof Telegram !== 'undefined' && Telegram.WebApp) {
     Telegram.WebApp.expand();
   }
 
