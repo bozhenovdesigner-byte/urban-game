@@ -76,7 +76,7 @@ const dom = {
   finalTitle: $('final-title'),
   finalSubtitle: $('final-subtitle'),
   finalScore: $('final-score'),
-  btnShare: $('btn-share'),
+  btnVote: $('btn-vote'),
   btnRetry: $('btn-retry'),
   swipeHint: $('swipe-hint'),
 };
@@ -301,21 +301,11 @@ function showFinal() {
 }
 
 // ============================================================
-// SHARE
+// VOTE CTA
 // ============================================================
-function shareResult() {
-  const text = encodeURIComponent(
-    `Я прокачал свой район до ${state.score}/100 в игре «Урбан-Эволюция 2026»! Слабо повторить?`
-  );
-  const url = encodeURIComponent(window.location.href);
-  const shareUrl = `https://t.me/share/url?url=${url}&text=${text}`;
-
-  if (window.Telegram?.WebApp) {
-    Telegram.WebApp.openTelegramLink(shareUrl);
-  } else {
-    window.open(shareUrl, '_blank');
-  }
-}
+// Кнопка "Голосуй за благоустройство" — обычная ссылка,
+// дополнительный JS не требуется.
+// Ссылка: https://pos.gosuslugi.ru/lkp/fkgs/home/
 
 // ============================================================
 // RESET / RESTART
@@ -404,7 +394,7 @@ document.addEventListener('keydown', (e) => {
 // ============================================================
 dom.btnYes.addEventListener('click', () => handleAnswer(true));
 dom.btnNo.addEventListener('click', () => handleAnswer(false));
-dom.btnShare.addEventListener('click', shareResult);
+// dom.btnVote — обычная ссылка <a>, обработчик не нужен
 dom.btnRetry.addEventListener('click', resetGame);
 
 dom.objectCard.addEventListener('touchstart', onTouchStart, { passive: true });

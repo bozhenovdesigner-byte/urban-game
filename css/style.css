@@ -373,12 +373,16 @@ html, body {
   background: var(--roof);
   color: #fff;
 }
-.btn-share {
+.btn-vote {
   background: var(--sky);
   color: #fff;
   font-size: 18px;
   height: 56px;
   margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 .btn-retry {
   background: rgba(255,255,255,0.2);
